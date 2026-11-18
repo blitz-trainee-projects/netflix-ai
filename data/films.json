@@ -1,0 +1,261 @@
+[
+  {
+    "title": "Interstellar",
+    "description": "Een groep astronauten reist door een wormgat op zoek naar een nieuwe planeet, terwijl de aarde langzaam onbewoonbaar wordt.",
+    "release_year": 2014,
+    "duration_minutes": 169,
+    "minimum_age": 12
+  },
+  {
+    "title": "The Martian",
+    "description": "Een astronaut blijft na een storm alleen achter op Mars en moet met wetenschap en humor zien te overleven tot er hulp komt.",
+    "release_year": 2015,
+    "duration_minutes": 144,
+    "minimum_age": 12
+  },
+  {
+    "title": "Gravity",
+    "description": "Twee astronauten raken los in de ruimte nadat brokstukken hun spaceshuttle vernielen. Een zenuwslopende strijd om terug te komen.",
+    "release_year": 2013,
+    "duration_minutes": 91,
+    "minimum_age": 12
+  },
+  {
+    "title": "Alien",
+    "description": "De bemanning van een vrachtschip haalt een onbekend wezen aan boord. In de donkere gangen begint een jacht op leven en dood.",
+    "release_year": 1979,
+    "duration_minutes": 117,
+    "minimum_age": 16
+  },
+  {
+    "title": "Dune",
+    "description": "Een jonge erfgenaam belandt op een gevaarlijke woestijnplaneet waar een strijd woedt om de kostbaarste grondstof van het heelal.",
+    "release_year": 2021,
+    "duration_minutes": 155,
+    "minimum_age": 12
+  },
+  {
+    "title": "Finding Nemo",
+    "description": "Een bezorgde clownvis zwemt de hele oceaan over om zijn zoontje te vinden, samen met een vergeetachtige blauwe vis.",
+    "release_year": 2003,
+    "duration_minutes": 100,
+    "minimum_age": 0
+  },
+  {
+    "title": "Toy Story",
+    "description": "Speelgoed komt tot leven als niemand kijkt. Cowboy Woody krijgt concurrentie van een stoere nieuwe ruimteheld.",
+    "release_year": 1995,
+    "duration_minutes": 81,
+    "minimum_age": 0
+  },
+  {
+    "title": "Ratatouille",
+    "description": "Een rat met een uitzonderlijk goede neus droomt ervan kok te worden in een beroemd restaurant in Parijs.",
+    "release_year": 2007,
+    "duration_minutes": 111,
+    "minimum_age": 0
+  },
+  {
+    "title": "Paddington",
+    "description": "Een beleefde beer uit Peru komt naar Londen en vindt onderdak bij een gezin, maar een museumconservator wil hem opzetten.",
+    "release_year": 2014,
+    "duration_minutes": 95,
+    "minimum_age": 0
+  },
+  {
+    "title": "Coco",
+    "description": "Een Mexicaanse jongen die van muziek houdt, belandt in het land van de doden en ontdekt het geheim van zijn familie.",
+    "release_year": 2017,
+    "duration_minutes": 105,
+    "minimum_age": 6
+  },
+  {
+    "title": "The Lion King",
+    "description": "Een jonge leeuw moet na een familiedrama ontdekken wie hij is en zijn plek als koning innemen.",
+    "release_year": 1994,
+    "duration_minutes": 88,
+    "minimum_age": 6
+  },
+  {
+    "title": "Kung Fu Panda",
+    "description": "Een onhandige panda die noedels verkoopt, wordt tot zijn eigen verbazing uitgekozen als de legendarische Drakenkrijger.",
+    "release_year": 2008,
+    "duration_minutes": 92,
+    "minimum_age": 6
+  },
+  {
+    "title": "Spirited Away",
+    "description": "Een meisje komt terecht in een badhuis voor geesten en moet daar werken om haar ouders te redden en de weg naar huis te vinden.",
+    "release_year": 2001,
+    "duration_minutes": 125,
+    "minimum_age": 9
+  },
+  {
+    "title": "Home Alone",
+    "description": "Een jongen wordt per ongeluk thuis achtergelaten als zijn familie op kerstvakantie gaat, en moet zijn huis tegen inbrekers verdedigen.",
+    "release_year": 1990,
+    "duration_minutes": 103,
+    "minimum_age": 6
+  },
+  {
+    "title": "The Dark Knight",
+    "description": "Batman neemt het op tegen de Joker, een crimineel die Gotham in chaos wil storten en iedereen tot het uiterste test.",
+    "release_year": 2008,
+    "duration_minutes": 152,
+    "minimum_age": 16
+  },
+  {
+    "title": "Inception",
+    "description": "Een dief die geheimen steelt uit dromen krijgt een laatste klus: een idee plaatsen in het hoofd van een zakenman.",
+    "release_year": 2010,
+    "duration_minutes": 148,
+    "minimum_age": 12
+  },
+  {
+    "title": "The Matrix",
+    "description": "Een hacker ontdekt dat de wereld om hem heen een computersimulatie is en sluit zich aan bij een groep rebellen.",
+    "release_year": 1999,
+    "duration_minutes": 136,
+    "minimum_age": 16
+  },
+  {
+    "title": "Mad Max: Fury Road",
+    "description": "In een woestijn na de ondergang van de beschaving vlucht een groep vrouwen in een gepantserde truck voor een tiran.",
+    "release_year": 2015,
+    "duration_minutes": 120,
+    "minimum_age": 16
+  },
+  {
+    "title": "Jurassic Park",
+    "description": "Op een eiland met gekloonde dinosaurussen gaat alles mis als de beveiliging uitvalt tijdens een proefrondleiding.",
+    "release_year": 1993,
+    "duration_minutes": 127,
+    "minimum_age": 12
+  },
+  {
+    "title": "Titanic",
+    "description": "Een rijke jonge vrouw en een arme kunstenaar worden verliefd aan boord van het beroemde schip tijdens zijn eerste reis.",
+    "release_year": 1997,
+    "duration_minutes": 194,
+    "minimum_age": 12
+  },
+  {
+    "title": "La La Land",
+    "description": "Een jazzpianist en een actrice in Los Angeles vallen voor elkaar terwijl ze allebei hun dromen najagen. Met veel muziek en dans.",
+    "release_year": 2016,
+    "duration_minutes": 128,
+    "minimum_age": 6
+  },
+  {
+    "title": "The Notebook",
+    "description": "Een oudere man leest een vrouw in een verzorgingshuis een liefdesverhaal voor over twee jongeren uit verschillende werelden.",
+    "release_year": 2004,
+    "duration_minutes": 123,
+    "minimum_age": 12
+  },
+  {
+    "title": "Mamma Mia!",
+    "description": "Een bruid nodigt op een Grieks eiland drie mannen uit die alle drie haar vader kunnen zijn. Met de liedjes van ABBA.",
+    "release_year": 2008,
+    "duration_minutes": 108,
+    "minimum_age": 6
+  },
+  {
+    "title": "Get Out",
+    "description": "Een jonge man gaat met zijn vriendin op bezoek bij haar ouders en merkt al snel dat er iets heel vreemds aan de hand is.",
+    "release_year": 2017,
+    "duration_minutes": 104,
+    "minimum_age": 16
+  },
+  {
+    "title": "The Shining",
+    "description": "Een schrijver past met zijn gezin een winter lang op een afgelegen hotel, waar hij langzaam zijn verstand begint te verliezen.",
+    "release_year": 1980,
+    "duration_minutes": 146,
+    "minimum_age": 16
+  },
+  {
+    "title": "A Quiet Place",
+    "description": "Een gezin probeert te overleven in een wereld vol wezens die op geluid jagen. Elk geluid kan het laatste zijn.",
+    "release_year": 2018,
+    "duration_minutes": 90,
+    "minimum_age": 16
+  },
+  {
+    "title": "The Grand Budapest Hotel",
+    "description": "Een conciërge en zijn piccolo raken verwikkeld in de diefstal van een schilderij en een strijd om een erfenis. Een kleurrijke komedie.",
+    "release_year": 2014,
+    "duration_minutes": 99,
+    "minimum_age": 12
+  },
+  {
+    "title": "Superbad",
+    "description": "Twee onafscheidelijke vrienden willen voor het einde van de middelbare school nog één legendarisch feest meemaken.",
+    "release_year": 2007,
+    "duration_minutes": 113,
+    "minimum_age": 16
+  },
+  {
+    "title": "Knives Out",
+    "description": "Na de dood van een rijke misdaadschrijver onderzoekt een eigenzinnige detective zijn excentrieke familie. Wie heeft het gedaan?",
+    "release_year": 2019,
+    "duration_minutes": 130,
+    "minimum_age": 12
+  },
+  {
+    "title": "Intouchables",
+    "description": "Een rijke man in een rolstoel neemt een jongen uit de buitenwijk aan als verzorger. Een warme vriendschap over alle grenzen heen.",
+    "release_year": 2011,
+    "duration_minutes": 112,
+    "minimum_age": 12
+  },
+  {
+    "title": "Parasite",
+    "description": "Een arm gezin weet zich één voor één binnen te werken bij een rijke familie. Een scherpe thriller over klassenverschil.",
+    "release_year": 2019,
+    "duration_minutes": 132,
+    "minimum_age": 16
+  },
+  {
+    "title": "Schindler's List",
+    "description": "Een Duitse zakenman redt tijdens de Tweede Wereldoorlog meer dan duizend Joden door ze in zijn fabriek te laten werken.",
+    "release_year": 1993,
+    "duration_minutes": 195,
+    "minimum_age": 16
+  },
+  {
+    "title": "Zwartboek",
+    "description": "Een Joodse zangeres sluit zich in het bezette Nederland aan bij het verzet en infiltreert bij de Duitse bezetter.",
+    "release_year": 2006,
+    "duration_minutes": 145,
+    "minimum_age": 16
+  },
+  {
+    "title": "Soldaat van Oranje",
+    "description": "Een groep Leidse studenten kiest in de Tweede Wereldoorlog elk een eigen weg: verzet, collaboratie of de vlucht naar Engeland.",
+    "release_year": 1977,
+    "duration_minutes": 154,
+    "minimum_age": 12
+  },
+  {
+    "title": "Free Solo",
+    "description": "Documentaire over een klimmer die zonder touw of zekering de bijna 900 meter hoge rotswand El Capitan wil beklimmen.",
+    "release_year": 2018,
+    "duration_minutes": 100,
+    "minimum_age": 6
+  },
+  {
+    "title": "March of the Penguins",
+    "description": "Documentaire over keizerspinguïns die elk jaar door de Antarctische kou trekken om hun jongen groot te brengen.",
+    "release_year": 2005,
+    "duration_minutes": 80,
+    "minimum_age": 0
+  },
+  {
+    "title": "Spaceballs",
+    "description": null,
+    "release_year": 1987,
+    "duration_minutes": 96,
+    "minimum_age": 12
+  }
+]

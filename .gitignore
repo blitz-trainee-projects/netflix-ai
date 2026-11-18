@@ -1,0 +1,17 @@
+# Secrets
+.env
+
+# Python
+.venv/
+__pycache__/
+*.pyc
+
+# Editor en systeem
+.idea/
+.DS_Store
+
+# Lokale Claude Code-instellingen (je skills in .claude/skills/ komen wel in git)
+.claude/settings.local.json
+
+# Gegenereerde embeddings (maak je opnieuw met je eigen script)
+data/embeddings.json
