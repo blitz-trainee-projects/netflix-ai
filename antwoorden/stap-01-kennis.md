@@ -1,0 +1,1 @@
+<img src="docs/assets/img.png" alt="Blitz" width="800">
