@@ -1,0 +1,1 @@
+from netflix_api import get_movies
