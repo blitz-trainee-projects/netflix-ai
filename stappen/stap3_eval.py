@@ -12,21 +12,29 @@ def grade_by_model(movie, teaser):
     """Model-based grading: spoilers and tone, score 1-10 as JSON."""
     prompt = f"""You are a film expert. Check whether the teaser contains no spoilers
 and whether its tone suits the minimum age of the film ({movie.get("age")}).
+The teasers are meant for a streaming service.
 
 Teaser: {teaser}
 
-Return only a JSON object with:
+The teaser moet voldoen aan deze criteria:
+1. De output is JSON: {"teaser": "...", "genre": "..."}.
+2. De teaser is Nederlands en maximaal twee zinnen.
+3. Het genre komt uit deze lijst: actie, animatie, documentaire, drama, horror, komedie, romantiek, sciencefiction, thriller, oorlog.
+4. De teaser verklapt niets van het einde.
+5. De teaser verklapt niets van het einde.
+
+Return only a JSON object with :
 - "reason": a short explanation
-- "score": a number from 1 to 10"""
+- "score": a number from 1 to 10
+and no header, footer or comments or explanation. It should be able to be parsed as a JSON like is"""
 
     response = client.messages.create(
         model="claude-haiku-5-5",
         max_tokens=1000,
         messages=[{"role": "user", "content": prompt}],
     )
-
-    usage_totals["input"] += response.usage.input_tokens
-    usage_totals["output"] += response.usage.output_tokens
+    grading_usage["input"] += response.usage.input_tokens
+    grading_usage["output"] += response.usage.output_tokens
 
     text = next(block.text for block in response.content if block.type == "text")
     raw = text.strip().removeprefix("```json").removesuffix("```").strip() #voorkomt errors door header
@@ -58,6 +66,8 @@ client = Anthropic(api_key=settings.anthropic_api_key)
 model = "claude-haiku-5-5"
 genres = ["actie", "animatie", "documentaire", "drama", "horror", "komedie", "romantiek", "sciencefiction", "thriller", "oorlog"]
 
+grading_usage = {"input": 0, "output": 0}
+
 movies = get_movies()
 all_totals = []
 
@@ -77,7 +87,4 @@ average = sum(all_totals) / len(all_totals)
 print(f"\nAverage over {len(all_totals)} movies: {average:.2f}")
 
 #check de kost van het model in tokens
-usage_totals = {"input": 0, "output": 0}
-input_tokens = usage_totals["input"]
-output_tokens = usage_totals["output"]
-print(f"Tokens: input={input_tokens}, output={output_tokens}, total={input_tokens + output_tokens}")
+print(f"Beoordeling tokens: input={grading_usage['input']}, output={grading_usage['output']}")
