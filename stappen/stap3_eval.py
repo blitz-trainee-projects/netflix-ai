@@ -36,8 +36,13 @@ and no header, footer or comments or explanation. It should be able to be parsed
     grading_usage["input"] += response.usage.input_tokens
     grading_usage["output"] += response.usage.output_tokens
 
-    text = next(block.text for block in response.content if block.type == "text")
-    raw = text.strip().removeprefix("```json").removesuffix("```").strip() #voorkomt errors door header
+    #haalt text uit response en voorkomt errors als 2 blokken
+    text = "".join(block.text for block in response.content if block.type == "text")
+    match = re.search(r"\{.*\}", text, re.DOTALL)
+    if match is None:
+        raise ValueError(f"No JSON object in model output: {text!r}")
+    # voorkomt errors door header
+    raw = text.strip().removeprefix("```json").removesuffix("```").strip()
     return json.loads(raw)
 
 
