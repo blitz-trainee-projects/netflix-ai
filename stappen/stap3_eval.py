@@ -1,78 +1,71 @@
-from netflix_api import get_movies
 import json
+import re
 
-#file structure niet geoptimaliseerd
-from stap3_teaser import add_user_message, maak_teaser
-from stap3_teaser import add_assistant_message
-from stap3_teaser import chat
+from stap3_teaser import  maak_teaser
+from netflix_api import get_movies
 
 from anthropic import Anthropic
 from config import settings
-from anthropic.types import MessageParam
 
 
-def grade_by_model(test_case, output):
-    """Check op spoilers en toon"""
-    # Create evaluation prompt
-    eval_prompt = f"""
-    You are a film expert. Evaluate whether the teaser and genre of the following film are appropriate.
-    The teaser should not contain spoilers, and the language and style of the teaser should be appropriate for the minimum age
+def grade_by_model(movie, teaser):
+    """Model-based grading: spoilers and tone, score 1-10 as JSON."""
+    prompt = f"""You are a film expert. Check whether the teaser contains no spoilers
+and whether its tone suits the minimum age of the film ({movie.get("age")}).
 
-    Teaser: {test_case["teaser"]}
-    Solution: {output}
+Teaser: {teaser}
 
-    Provide your evaluation as a structured JSON object with:
-    - "strengths": An array of 1-3 key strengths
-    - "weaknesses": An array of 1-3 key areas for improvement  
-    - "reasoning": A concise explanation of your assessment
-    - "score": A number between 1-10
-    """
+Return only a JSON object with:
+- "reason": a short explanation
+- "score": a number from 1 to 10"""
 
-    messages = []
-    add_user_message(messages, eval_prompt)
-    add_assistant_message(messages, "```json") ## manier om JSON als output te garanderen
-
-    eval_text = chat(messages, stop_sequences=["```"])
-    return json.loads(eval_text)
+    response = client.messages.create(
+        model="claude-haiku-5-5",
+        max_tokens=500,
+        messages=[{"role": "user", "content": prompt}],
+    )
+    return json.loads(response.content[0].text) #kan zijn dat dit niet raw is
 
 
-def validate_json(text):
+def code_checks(output):
+    """Code-based grading: each requirement is True or False."""
     try:
-        json.loads(text.strip())
-        return 10
+        data = json.loads(output.strip())
     except json.JSONDecodeError:
-        return 0
+        return {"valid_json": False, "has_fields": False, "valid_genre": False, "max_two_sentences": False}
 
-def validate_both_fields(text):
-    if ("teaser" in text) and ("genre" in text): #werk niet zo, gaat uit van Json formatting
-        return 10
-    else:
-        return 0
-
-def validate_genre(text):
-    genre_list = []
-    if text.get("genre") in genre_list:
-        return 10
-    else:
-        return 0
-
-def validate_length(text):
-    number_sentences = text.count(".")
-    if number_sentences==2:
-        return 10
-    else:
-        return 0
+    # checkt of de JSON een object is
+    is_dict = isinstance(data, dict)
+    # haal teaser uit output
+    teaser = data.get("teaser", "") if is_dict else ""
+    # splits teaser op punten, uitroeptekens en vraagtekens
+    sentences = [s for s in re.split(r"[.!?]+", teaser) if s.strip()]
+    return {
+        "valid_json": True,                                                 #check JSOM
+        "has_fields": is_dict and "teaser" in data and "genre" in data,     #check velden
+        "valid_genre": is_dict and data.get("genre") in genres,             #checkt of genre in lijst genres staat
+        "max_two_sentences": 1 <= len(sentences) <= 2,                      #checkt lengte teaser
+    } #Geeft bools terug. True wordt bij som gezien als 1, en False als 0
 
 ## voer hier de actie uit
 client = Anthropic(api_key=settings.anthropic_api_key)
 model = "claude-haiku-5-5"
+genres = ["actie", "animatie", "documentaire", "drama", "horror", "komedie", "romantiek", "sciencefiction", "thriller", "oorlog"]
 
 movies = get_movies()
 all_totals = []
 
 for movie in movies:
-    messages: list[MessageParam] = []
-    add_user_message(messages, movie)
     teaser = maak_teaser(movie)
-    #validate the answer
-    grade =
+    #code validatie
+    checks = code_checks(teaser)
+    code_score = sum(checks.values()) / len(checks) * 10
+    #model validatie
+    model_result = grade_by_model(movie, teaser)
+    #totale score
+    total = (code_score + model_result["score"]) / 2
+    all_totals.append(total)
+    print(f"{movie.get('title')}: code={code_score:.1f} model={model_result['score']} total={total:.1f}")
+
+average = sum(all_totals) / len(all_totals)
+print(f"\nAverage over {len(all_totals)} movies: {average:.2f}")
