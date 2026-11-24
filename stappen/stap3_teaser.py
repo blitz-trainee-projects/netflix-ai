@@ -1,7 +1,5 @@
 from anthropic import Anthropic
 from config import settings
-from anthropic.types import MessageParam
-
 from netflix_api import get_movies
 
 client = Anthropic(api_key=settings.anthropic_api_key)
