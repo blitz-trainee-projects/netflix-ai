@@ -21,10 +21,13 @@ Return only a JSON object with:
 
     response = client.messages.create(
         model="claude-haiku-5-5",
-        max_tokens=500,
+        max_tokens=1000,
         messages=[{"role": "user", "content": prompt}],
     )
-    return json.loads(response.content[0].text) #kan zijn dat dit niet raw is
+
+    text = next(block.text for block in response.content if block.type == "text")
+    raw = text.strip().removeprefix("```json").removesuffix("```").strip() #voorkomt errors door header
+    return json.loads(raw)
 
 
 def code_checks(output):
