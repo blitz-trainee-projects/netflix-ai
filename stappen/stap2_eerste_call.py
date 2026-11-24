@@ -15,6 +15,6 @@ message = client.messages.create(
     messages=messages
 )
 
-print(message.content[0].text)
+print(message.content[1].text)
 print(message.stop_reason)
 print(message.usage)
