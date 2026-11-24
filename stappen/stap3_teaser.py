@@ -23,7 +23,9 @@ def chat(messages, system=None):
         params["system"] = system #is hier niet
 
     message = client.messages.create(**params)
-    return message.content[1].text
+    # Onderstaande zou problemen met index door thinking op moeten lossen
+    text = next((block.text for block in message.content if block.type == "text"), "")
+    return text
 
 
 

@@ -25,6 +25,9 @@ Return only a JSON object with:
         messages=[{"role": "user", "content": prompt}],
     )
 
+    usage_totals["input"] += response.usage.input_tokens
+    usage_totals["output"] += response.usage.output_tokens
+
     text = next(block.text for block in response.content if block.type == "text")
     raw = text.strip().removeprefix("```json").removesuffix("```").strip() #voorkomt errors door header
     return json.loads(raw)
@@ -72,3 +75,9 @@ for movie in movies:
 
 average = sum(all_totals) / len(all_totals)
 print(f"\nAverage over {len(all_totals)} movies: {average:.2f}")
+
+#check de kost van het model in tokens
+usage_totals = {"input": 0, "output": 0}
+input_tokens = usage_totals["input"]
+output_tokens = usage_totals["output"]
+print(f"Tokens: input={input_tokens}, output={output_tokens}, total={input_tokens + output_tokens}")
