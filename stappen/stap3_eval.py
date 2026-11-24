@@ -2,17 +2,23 @@ from netflix_api import get_movies
 import json
 
 #file structure niet geoptimaliseerd
-from stap3_teaser import add_user_message
+from stap3_teaser import add_user_message, maak_teaser
 from stap3_teaser import add_assistant_message
 from stap3_teaser import chat
+
+from anthropic import Anthropic
+from config import settings
+from anthropic.types import MessageParam
+
 
 def grade_by_model(test_case, output):
     """Check op spoilers en toon"""
     # Create evaluation prompt
     eval_prompt = f"""
-    You are an expert code reviewer. Evaluate this AI-generated solution.
+    You are a film expert. Evaluate whether the teaser and genre of the following film are appropriate.
+    The teaser should not contain spoilers, and the language and style of the teaser should be appropriate for the minimum age
 
-    Task: {test_case["task"]}
+    Teaser: {test_case["teaser"]}
     Solution: {output}
 
     Provide your evaluation as a structured JSON object with:
@@ -24,9 +30,9 @@ def grade_by_model(test_case, output):
 
     messages = []
     add_user_message(messages, eval_prompt)
-    add_assistant_message(messages, "```json") ##Dit werk wss niet in deze versie van Claude
+    add_assistant_message(messages, "```json") ## manier om JSON als output te garanderen
 
-    eval_text = chat(messages, stop_sequences=["```"]) ##Dit werk wss niet in deze versie van Claude
+    eval_text = chat(messages, stop_sequences=["```"])
     return json.loads(eval_text)
 
 
@@ -58,7 +64,15 @@ def validate_length(text):
         return 0
 
 ## voer hier de actie uit
+client = Anthropic(api_key=settings.anthropic_api_key)
+model = "claude-haiku-5-5"
+
 movies = get_movies()
+all_totals = []
 
 for movie in movies:
-    pass
+    messages: list[MessageParam] = []
+    add_user_message(messages, movie)
+    teaser = maak_teaser(movie)
+    #validate the answer
+    grade =

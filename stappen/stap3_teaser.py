@@ -36,8 +36,8 @@ def maak_teaser(film: dict) -> str:
     output = chat(messages)
     return output
 
-movies = get_movies()
-for i in range(5):
-    movie = movies[i]
-    teaser = maak_teaser(movie)
-    print(teaser)
+#movies = get_movies()
+#for i in range(5):
+#    movie = movies[i]
+#    teaser = maak_teaser(movie)
+#    print(teaser)
