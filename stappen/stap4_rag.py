@@ -2,6 +2,7 @@ import json
 import voyageai
 import numpy as np
 from anthropic import Anthropic
+#from rank_bm25 import BM25Okapi
 
 from config import ROOT, settings
 from netflix_api import get_movies
@@ -80,7 +81,7 @@ print(f"Lengte van één embedding: {len(films[0]['embedding'])}")
 #print(zoek_films("een vrolijke film voor een kind van zes"))
 #print(zoek_films("Nederlandse film over de oorlog"))
 #print(zoek_films("film met dinosaurussen"))
-#print(zoek_films("een film korter dan 95 minuten"))
+print(zoek_films("een film korter dan 95 minuten"))
 
-print(adviseer("Heb je iets met Tom Cruise?"))
-print(adviseer("Ik wil een horrorfilm, maar ik ben tien jaar."))
+#print(adviseer("Heb je iets met Tom Cruise?"))
+#print(adviseer("Ik wil een horrorfilm, maar ik ben tien jaar."))
