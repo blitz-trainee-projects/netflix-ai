@@ -20,7 +20,8 @@
 | **API-key** | Je wachtwoord voor de API. Wie je key heeft, betaalt met jouw tegoed. Hij hoort in `.env`, nooit in je code. |
 | **System prompt** | Instructies voor Claude die voor het hele gesprek gelden, zoals "je bent een filmexpert". |
 | **Multi-turn** | Een gesprek van meerdere berichten. De API onthoudt niets: je stuurt elke keer het hele gesprek opnieuw mee. |
-| **Temperature** | Hoe "willekeurig" Claude een volgend token kiest. Laag is voorspelbaar, hoog is creatiever. |
+| **Temperature** | Hoe "willekeurig" een model een volgend token kiest. Bij oudere modellen stel je dit zelf in. Bij de nieuwste Claude-modellen kan dat niet meer. |
+| **Effort** | Hoeveel moeite Claude doet: hoe lang hij nadenkt voordat hij antwoordt. Laag is sneller en goedkoper, hoog is grondiger. |
 | **Streaming** | Het antwoord komt binnen terwijl het gemaakt wordt, token voor token. |
 | **Usage** | Hoeveel input- en output-tokens een call gebruikte. Daarop betaal je. |
 
@@ -101,16 +102,20 @@ Test het zo: vertel Claude je naam en vraag twee berichten later hoe je heet. Ha
 
 ---
 
-## 2.5 Temperature en streaming
+## 2.5 Effort en streaming
 
 ### Opdracht
 
-1. Vraag drie keer: "Bedenk een titel voor een nieuwe Nederlandse thriller." Doe het eerst met `temperature=0`, daarna met `temperature=1`. Wat zie je?
-2. Zet streaming aan in je chat uit 2.4. Wat merk je als gebruiker?
+1. **Temperature.** In de cursus zie je `temperature`. Probeer het: vraag "Bedenk een titel voor een nieuwe Nederlandse thriller." met `temperature=0`. Je krijgt een fout. Lees de foutmelding. Haal `temperature` daarna weg en stel de vraag drie keer. Krijg je drie keer dezelfde titel?
+2. **Effort.** Bij de nieuwste modellen stel je niet de willekeur in, maar hoeveel Claude nadenkt. Dat doe je met `output_config={"effort": "low"}`. Stel deze vraag met `"low"` en daarna met `"high"`: "Iemand vond Interstellar en Inception mooi, maar houdt niet van lange films. Welke film raad je aan en waarom?" Vergelijk het antwoord, de tijd en de output-tokens uit `usage`.
+3. **Streaming.** Zet streaming aan in je chat uit 2.4. Wat merk je als gebruiker?
+
+> **Tip.** De cursus is gemaakt met oudere modellen. Werkt iets uit de cursus niet, lees dan eerst de foutmelding. Die zegt meestal precies wat er mis is.
 
 ### Klaar als
 
-- [ ] Je kunt uitleggen wanneer je een lage en wanneer een hoge temperature kiest.
+- [ ] Je kunt uitleggen waarom `temperature=0` een fout geeft.
+- [ ] Je kunt uitleggen wanneer je een lage en wanneer een hoge effort kiest.
 - [ ] Je chat streamt het antwoord.
 
 ---
