@@ -52,7 +52,7 @@ def adviseer(vraag: str) -> str:
     best_movies = zoek_films(vraag, 3)
 
     # Haal de volledige filmtekst op voor de gevonden titels
-    films_by_title = {film["title"]: film for film in load_or_create_embeddings()}
+    films_by_title = {film["title"]: film for film in load_or_create_embeddings()} #hoe haal je deze fout weg?
     film_texts = [film_to_text(films_by_title[match["movie"]]) for match in best_movies]
     films_block = "\n".join(film_texts)
 
