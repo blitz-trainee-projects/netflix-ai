@@ -36,6 +36,9 @@ def maak_teaser(film: dict) -> str:
     age = film.get("minimum_age")
     prompt = f""" Schrijf een teaser en genre voor de film {title}
     
+    <analyse>
+    Denk eerst na over de genre en toon van de teaser
+    
     <film>
     De film heeft de naam {title} en de beschrijving {description}. 
     De film is uitgebracht in het jaar {year}, en heeft minimumleeftijd {age}.
@@ -49,6 +52,11 @@ def maak_teaser(film: dict) -> str:
     {{"teaser": "Een jonge leeuwenwelp moet leren wat het betekent om koning te zijn in de wilde savanne. Maar voordat hij zijn plek kan innemen, moet hij eerst ontdekken wie hij werkelijk is.", "genre": "animatie"}}
     </voorbeelden>
     
+    </analyse>
+    
+    <antwoord>
+    geef de teaser terug als JSON, gebruik de inzichten uit de analyse.
+    
     de teaser moet voldoen aan de volgende eisen:
     1.De output is JSON: {{"teaser": "...", "genre": "..."}}.
     2.De teaser is Nederlands en maximaal twee zinnen.
@@ -56,6 +64,7 @@ def maak_teaser(film: dict) -> str:
     4.De teaser verklapt niets van het einde.
     5.De teaser past bij de leeftijd van de film: geen griezelige taal bij een film voor alle leeftijden.
     Geef een raw JSON terug, zonder header, footer of opmerkingen/comments.
+    </antwoord>
     """
 
     messages = []
