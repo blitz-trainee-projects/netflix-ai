@@ -41,8 +41,16 @@ def maak_teaser(film: dict) -> str:
     De film is uitgebracht in het jaar {year}, en heeft minimumleeftijd {age}.
     </film>
     
+    <voorbeelden>
+    Dit zijn twee voorbeelden van goede teasers
+    1. Voor Jaws, een film voor 12+
+    {{"teaser": "Een rustig kustdorpje wordt opgeschrikt door een gevaarlijke haai die de zomergasten in paniek brengt. Een sheriff, een zeebioloog en een ervaren visser besluiten het beest zelf op te sporen.", "genre": "thriller"}}
+    2. Voor Lion King, een film voor alle leeftijden:
+    {{"teaser": "Een jonge leeuwenwelp moet leren wat het betekent om koning te zijn in de wilde savanne. Maar voordat hij zijn plek kan innemen, moet hij eerst ontdekken wie hij werkelijk is.", "genre": "animatie"}}
+    </voorbeelden>
+    
     de teaser moet voldoen aan de volgende eisen:
-    1.De output is JSON: "teaser": "...", "genre": "...".
+    1.De output is JSON: {{"teaser": "...", "genre": "..."}}.
     2.De teaser is Nederlands en maximaal twee zinnen.
     3.Het genre komt uit deze lijst: actie, animatie, documentaire, drama, horror, komedie, romantiek, sciencefiction, thriller, oorlog.
     4.De teaser verklapt niets van het einde.
