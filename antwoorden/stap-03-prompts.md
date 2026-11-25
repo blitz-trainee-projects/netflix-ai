@@ -3,7 +3,7 @@
 | Versie | gemiddelde score| kosten | 
 |---|---|---|
 | basis | 4.00 | input=18206, output=24302 | 
-| Duidelijk en specifiek | minder dan 4.00 |  | 
+| Duidelijk en specifiek | 9.30 | input=13729, output=18975 | 
 | XML-tags |  |  |
 | Voorbeelden |  |  |
 | Chain-of-thought |  |  |

@@ -16,13 +16,6 @@ The teasers are meant for a streaming service.
 
 Teaser: {teaser}
 
-The teaser moet voldoen aan deze criteria:
-1. De output is JSON.
-2. De teaser is Nederlands en maximaal twee zinnen.
-3. Het genre komt uit deze lijst: actie, animatie, documentaire, drama, horror, komedie, romantiek, sciencefiction, thriller, oorlog.
-4. De teaser verklapt niets van het einde.
-5. De teaser verklapt niets van het einde.
-
 Return only a JSON object with :
 - "reason": a short explanation
 - "score": a number from 1 to 10

@@ -31,7 +31,16 @@ def chat(messages, system=None):
 
 def maak_teaser(film: dict) -> str:
     title = film.get('title')
-    prompt = f" Schrijf een teaser en genre voor de film {title}."
+    prompt = f""" Schrijf een teaser en genre voor de film {title}
+    de teaser moet voldoen aan de volgende eisen:
+    
+    1.De output is JSON: "teaser": "...", "genre": "...".
+    2.De teaser is Nederlands en maximaal twee zinnen.
+    3.Het genre komt uit deze lijst: actie, animatie, documentaire, drama, horror, komedie, romantiek, sciencefiction, thriller, oorlog.
+    4.De teaser verklapt niets van het einde.
+    5.De teaser past bij de leeftijd van de film: geen griezelige taal bij een film voor alle leeftijden.
+    Geef een raw JSON terug, zonder header, footer of opmerkingen/comments.
+    """
 
     messages = []
     add_user_message(messages, prompt)
