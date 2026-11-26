@@ -24,7 +24,7 @@ def chat(messages, system=None):
         params["system"] = system
 
     message = client.messages.create(**params)
-    return message.content[0].text
+    return message.content[1].text
 
 system = """
 Je bent een Netflix medewerker die vragen over films en series beantwoord.
