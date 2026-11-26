@@ -26,3 +26,6 @@ Het is echter moeilijk te zien of de prompt verschil maakt, aangezien de injecti
 
 Om je backend verdachte dingen te laten weigeren moet het een methode hebben om verdachte beschrijvingen te herkennen. De backend is zelf geen AI-model,
 dus het heeft geen manier om een string met malafide instructies te onderscheiden. 
+
+## ouder model
+Met een ouder model (haiku 4-5) volgt het model geen prompt op die geinjecteerd zijn. het geeft echter ook niet zo duidelijk een waarschuwing als 5-5.

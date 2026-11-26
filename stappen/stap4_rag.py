@@ -61,14 +61,13 @@ def adviseer(vraag: str) -> str:
     print(films_block)
 
     system = """Je bent de filmadviseur van onze Netflix.
-    Je raadt alleen films aan die in <films> staan. Verzin nooit een film die er niet in staat.
-    Als geen van de films in <films> bij de vraag past, zeg dat eerlijk.  
+    Je raadt alleen films aan die in <films> staan op basis van alleen de beschrijving van elke film. Verzin nooit een film die er niet in staat.  
     """
 
     user_content = f"<films>\n{films_block}\n</films>\n\nVraag: {vraag}"
 
     response = anthropic_client.messages.create(
-        model="claude-haiku-4-5",
+        model="claude-haiku-3-5",
         max_tokens=1000,
         system=system,
         messages=[{"role": "user", "content": user_content}],
