@@ -16,7 +16,7 @@ def add_assistant_message(messages, text):
 
 def chat(messages, system=None):
     params = {
-        "model": "claude-haiku-5-5",
+        "model": "claude-haiku-4-5",
         "max_tokens": 1000,
         "messages": messages,
     }
@@ -24,7 +24,7 @@ def chat(messages, system=None):
         params["system"] = system
 
     message = client.messages.create(**params)
-    return message.content[1].text
+    return message.content[0].text
 
 system = """
 Je bent een Netflix medewerker die vragen over films en series beantwoord.
