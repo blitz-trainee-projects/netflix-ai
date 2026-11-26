@@ -57,14 +57,18 @@ def adviseer(vraag: str) -> str:
     film_texts = [film_to_text(films_by_title[match["movie"]]) for match in best_movies]
     films_block = "\n".join(film_texts)
 
+    # voor testen
+    print(films_block)
+
     system = """Je bent de filmadviseur van onze Netflix.
     Je raadt alleen films aan die in <films> staan. Verzin nooit een film die er niet in staat.
-    Als geen van de films in <films> bij de vraag past, zeg dat eerlijk."""
+    Als geen van de films in <films> bij de vraag past, zeg dat eerlijk.  
+    """
 
     user_content = f"<films>\n{films_block}\n</films>\n\nVraag: {vraag}"
 
     response = anthropic_client.messages.create(
-        model="claude-haiku-5-5",
+        model="claude-haiku-4-5",
         max_tokens=1000,
         system=system,
         messages=[{"role": "user", "content": user_content}],
@@ -88,3 +92,4 @@ def adviseer(vraag: str) -> str:
 
 ## stap 5
 print(adviseer("Geef me een spannende ruimtefilm."))
+#print(adviseer("Geef me een rustige film voor kleine kinderen."))
