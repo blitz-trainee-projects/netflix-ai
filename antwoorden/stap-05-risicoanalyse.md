@@ -1,7 +1,5 @@
 # Risicoanalyse: filmadviseur
 
-*Vul dit sjabloon in voor stap 5.5. Haal de schuingedrukte uitleg weg als je klaar bent.*
-
 ## 1. De use case
 
 De filmadviseur krijgt via het frontend een vraag binnen van een klant. Deze vraag wordt geinterpreteerd door het AI model, en omgezet in een embedding.
@@ -11,10 +9,10 @@ De embedding van de vraag wordt dan vergeleken met de embeddings van de films in
 
 | Gegeven | Waar komt het vandaan? | Gaat naar | Persoonsgegeven? |
 |---|---|---|---|
-| Filmgegevens | Mijn backend | Voyage, Anthropic | Nee |
-| De vraag van de klant | Mijn frontend | | Nee |
-| Kijkgeschiedenis | Database | | Ja |
-| Leeftijd | Database | | Ja |
+| Filmgegevens | Mijn backend/database | Voyage, Anthropic | Nee |
+| De vraag van de klant | Mijn frontend | Voyage/Anthropic | Nee |
+| Kijkgeschiedenis | Mijn backend/database | Anthropic | Ja |
+| Leeftijd | Mijn backend/database | Anthropic | Ja |
 
 ## 3. AVG
 
@@ -32,16 +30,18 @@ De embedding van de vraag wordt dan vergeleken met de embeddings van de films in
 
 | Risico | Kans (laag/midden/hoog) | Impact (laag/midden/hoog) | Maatregel |
 |---|---|---|---|
-| Prompt injection via een filmbeschrijving | | | |
-| | | | |
+| Prompt injection via een filmbeschrijving | Laag | Hoog | Zorg met code of prompt dat model beschrijvingen niet als commando opvat |
+| Datalek | Midden | Hoog | Zorg dat mensen niet zomaar persoonlijk gegevens opgeven, en bewaar alleen minimale gegevens voor korte tijd. |
 | | | | |
 | | | | |
 | | | | |
 
 ## 7. Ethiek
 
-*Wat als de adviseur steeds dezelfde soort films aanraadt? Wat als hij een kind een film voor 16+ aanraadt? Moet de klant weten dat hij met AI praat?*
+De klant moet altijd weten dat hij met AI praat, want transparantie is belangrijk volgens Diligence. 
+Als er iets fout gaat, of het model niet werkt, is het de schuld van de programmeur die de adviseur heeft gemaakt. 
 
 ## 8. Conclusie
 
-*Kan de adviseur live? Onder welke voorwaarden?*
+De adviseur kan nog niet live. Er moet eerst een systeem zijn om de privacy en AI wetten te kunnen garanderen. 
+Er zijn al wat veiligheidsmaatregelen genomen tegen bijvoorbeeld prompt injectie, maar niet genoeg om echt veilig te zijn.
