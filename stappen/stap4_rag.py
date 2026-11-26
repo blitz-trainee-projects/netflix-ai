@@ -73,15 +73,18 @@ def adviseer(vraag: str) -> str:
 
 
 # begin main
-films = load_or_create_embeddings()
-print(f"Aantal films: {len(films)}")
-print(f"Lengte van één embedding: {len(films[0]['embedding'])}")
+#films = load_or_create_embeddings()
+#print(f"Aantal films: {len(films)}")
+#print(f"Lengte van één embedding: {len(films[0]['embedding'])}")
 
 #print(zoek_films("iets spannends in de ruimte"))
 #print(zoek_films("een vrolijke film voor een kind van zes"))
 #print(zoek_films("Nederlandse film over de oorlog"))
 #print(zoek_films("film met dinosaurussen"))
-print(zoek_films("een film korter dan 95 minuten"))
+#print(zoek_films("een film korter dan 95 minuten"))
 
 #print(adviseer("Heb je iets met Tom Cruise?"))
 #print(adviseer("Ik wil een horrorfilm, maar ik ben tien jaar."))
+
+## stap 5
+print(adviseer("Geef me een spannende ruimtefilm."))
