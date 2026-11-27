@@ -16,6 +16,7 @@ The teasers are meant for a streaming service.
 
 Teaser: {teaser}
 
+
 Return only a JSON object with :
 - "reason": a short explanation
 - "score": a number from 1 to 10

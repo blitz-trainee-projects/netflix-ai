@@ -36,8 +36,8 @@ def maak_teaser(film: dict) -> str:
     age = film.get("minimum_age")
     prompt = f""" Schrijf een teaser en genre voor de film {title}
     
-    <analyse>
-    Denk eerst na over de genre en toon van de teaser
+    Denk eerst na over de genre en toon van de teaser. Noteer deze analyse in <analyse>. 
+    Maak vervolgens de teaser met behulp van de inzichten verkregen in de analyse, en sla de teaser op in <antwoord> als een JSON.
     
     <film>
     De film heeft de naam {title} en de beschrijving {description}. 
@@ -52,25 +52,25 @@ def maak_teaser(film: dict) -> str:
     {{"teaser": "Een jonge leeuwenwelp moet leren wat het betekent om koning te zijn in de wilde savanne. Maar voordat hij zijn plek kan innemen, moet hij eerst ontdekken wie hij werkelijk is.", "genre": "animatie"}}
     </voorbeelden>
     
-    </analyse>
+    Geef een lijst terug met twee elementen. Het eerste element is de <analyse>, in de vorm van een JSON leesbaar voor een mens. Het tweede element is de teaser <antwoord>, die moet voldoen aan <eisen>
     
-    <antwoord>
-    geef de teaser terug als JSON, gebruik de inzichten uit de analyse.
-    
-    de teaser moet voldoen aan de volgende eisen:
+    <eisen>
+    de teaser in <antwoord> moet voldoen aan de volgende eisen:
     1.De output is JSON: {{"teaser": "...", "genre": "..."}}.
     2.De teaser is Nederlands en maximaal twee zinnen.
     3.Het genre komt uit deze lijst: actie, animatie, documentaire, drama, horror, komedie, romantiek, sciencefiction, thriller, oorlog.
     4.De teaser verklapt niets van het einde.
     5.De teaser past bij de leeftijd van de film: geen griezelige taal bij een film voor alle leeftijden.
     Geef een raw JSON terug, zonder header, footer of opmerkingen/comments.
-    </antwoord>
+    </eisen>
     """
 
+    #haal met code <antwoord uit het object dat Claude maakt>
     messages = []
     add_user_message(messages, prompt)
     output = chat(messages)
-    return output
+    output_teaser = output[1]
+    return output_teaser
 
 #movies = get_movies()
 #for i in range(5):
