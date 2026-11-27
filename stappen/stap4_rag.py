@@ -16,19 +16,32 @@ def film_to_text(movie):
 
 
 def load_or_create_embeddings():
-    # Bestaat het bestand al, lees het in en sla de Voyage-call over
-    if embeddings_path.exists():
-        return json.loads(embeddings_path.read_text(encoding="utf-8"))
 
     # De films dienen als de chunks
     movies = get_movies()
-    texts = [film_to_text(movie) for movie in movies]
 
+    if embeddings_path.exists():
+        embeddings = json.loads((ROOT / "data" / "embeddings.json").read_text(encoding="utf-8"))
+
+        existing_titles = {embed["title"] for embed in embeddings}
+        new_movies = [movie for movie in movies if movie["title"] not in existing_titles]
+
+        if not new_movies:
+            return embeddings
+
+        new_texts = [film_to_text(movie) for movie in new_movies]
+        new_result = client.embed(new_texts, model="voyage-4-lite", input_type="document")
+        new_films = [{**movie, "embedding": vector} for movie, vector in zip(new_movies, new_result.embeddings)]
+        embeddings.extend(new_films)
+        embeddings_path.write_text(json.dumps(embeddings, ensure_ascii=False), encoding="utf-8")
+
+        return embeddings
+
+    texts = [film_to_text(movie) for movie in movies]
     # Alle films in één call
     result = client.embed(texts, model="voyage-4-lite", input_type="document")
     # link alle films aan hun embedding in een dictionary
     films = [{**movie, "embedding": vector} for movie, vector in zip(movies, result.embeddings)]
-
     embeddings_path.parent.mkdir(parents=True, exist_ok=True)
     embeddings_path.write_text(json.dumps(films, ensure_ascii=False), encoding="utf-8")
     return films
@@ -42,7 +55,7 @@ def zoek_films(vraag: str, aantal: int = 3) -> list[dict]:
     comparisons = []
     for film in films:
         cosine_sim = np.dot(query_vector, film["embedding"]) / (np.linalg.norm(query_vector) * np.linalg.norm(film["embedding"]))
-        comparisons.append({"movie":film["title"],"similarity":cosine_sim})
+        comparisons.append({**film,"similarity":cosine_sim})
 
     comparisons.sort(key=lambda comparison: comparison["similarity"], reverse=True)
     return comparisons[:aantal]
@@ -52,8 +65,7 @@ def adviseer(vraag: str) -> str:
     best_movies = zoek_films(vraag, 3)
 
     # Haal de volledige filmtekst op voor de gevonden titels
-    films_by_title = {film["title"]: film for film in load_or_create_embeddings()} #hoe haal je deze fout weg?
-    film_texts = [film_to_text(films_by_title[match["movie"]]) for match in best_movies]
+    film_texts = [film_to_text(match) for match in best_movies]
     films_block = "\n".join(film_texts)
 
     system = """Je bent de filmadviseur van onze Netflix.
