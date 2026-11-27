@@ -71,7 +71,7 @@ movies = get_movies()
 all_totals = []
 
 for movie in movies:
-    teaser = maak_teaser(movie)
+    teaser, teaser_usage = maak_teaser(movie)
     #code validatie
     checks = code_checks(teaser)
     code_score = sum(checks.values()) / len(checks) * 10
@@ -86,4 +86,4 @@ average = sum(all_totals) / len(all_totals)
 print(f"\nAverage over {len(all_totals)} movies: {average:.2f}")
 
 #check de kost van het model in tokens
-print(f"Beoordeling tokens: input={grading_usage['input']}, output={grading_usage['output']}")
+print(f"Beoordeling tokens: input={grading_usage['input']+teaser_usage['input']}, output={grading_usage['output']+teaser_usage['output']}")

@@ -1,4 +1,6 @@
 from anthropic import Anthropic
+from langchain_core.utils import usage
+
 from config import settings
 from netflix_api import get_movies
 
@@ -23,13 +25,18 @@ def chat(messages, system=None):
         params["system"] = system #is hier niet
 
     message = client.messages.create(**params)
+
+    grading_usage = {"input": 0, "output": 0}
+    grading_usage["input"] += message.usage.input_tokens
+    grading_usage["output"] += message.usage.output_tokens
+
     # Onderstaande zou problemen met index door thinking op moeten lossen
     text = next((block.text for block in message.content if block.type == "text"), "")
-    return text
+    return text, grading_usage
 
 
 
-def maak_teaser(film: dict) -> str:
+def maak_teaser(film: dict):
     title = film.get('title')
     description = film.get("description")
     year = film.get("release_year")
@@ -68,9 +75,10 @@ def maak_teaser(film: dict) -> str:
     #haal met code <antwoord uit het object dat Claude maakt>
     messages = []
     add_user_message(messages, prompt)
-    output = chat(messages)
-    output_teaser = output[1]
-    return output_teaser
+    output, usage = chat(messages)  #eerste element is de tekst, tweede element is usage
+    output_teaser = output[1]       #eerste element is analyse
+
+    return output_teaser, usage
 
 #movies = get_movies()
 #for i in range(5):
