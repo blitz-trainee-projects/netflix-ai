@@ -10,7 +10,7 @@
 
 **Branch:** `stap-06-claude-als-werkplek`
 
-Vandaag schrijf je geen code. In de blauwe sessie gaat het over **architectuurstijlen**. Die gebruik je in 6.4.
+Vandaag schrijf je geen code. In de blauwe sessie gaat het over **architectuurstijlen**. Doe 6.4 en vraag 4 van 6.5 pas **ná** die sessie: eerst je eigen oordeel, dan de bronnen.
 
 ---
 
@@ -71,17 +71,28 @@ Controleer beide kritisch. Klopt het diagram met je code? Staat er iets in de on
 
 ## 6.4 Research
 
+Aan het eind van de blauwe sessie heb je vijf zinnen over je eigen backend geschreven (vraag 4 van 6.5). Nu toets je die zinnen aan bronnen. Research schrijft je oordeel niet, Research controleert het.
+
 ### Opdracht
 
-Gebruik Research (of anders gewoon zoeken op het web in Claude) voor deze vraag:
+1. Gebruik Research (of anders gewoon zoeken op het web in Claude) voor deze vraag:
 
-> Een streamingdienst groeit van duizend naar tien miljoen gebruikers. Wanneer is een monolith genoeg, en wanneer stap je over op microservices?
+   > In 2023 zei Amazon Prime Video dat het van microservices terugging naar een monoliet. Wat gebeurde er precies, en wat zeggen critici daarover?
 
-Lees het rapport. Open minstens drie van de bronnen en controleer of ze echt zeggen wat Claude erover schrijft.
+2. Lees het rapport. Lees daarnaast zelf deze drie bronnen:
+   - [InfoQ: Prime Video switched from serverless to EC2 and ECS](https://www.infoq.com/news/2023/05/prime-ec2-ecs-saves-costs/), een neutraal verslag
+   - [DHH: Even Amazon can't make sense of serverless or microservices](https://world.hey.com/dhh/even-amazon-can-t-make-sense-of-serverless-or-microservices-59625580), een uitgesproken mening
+   - [The Stack over de reactie van Adrian Cockcroft](https://www.thestack.technology/prime-video-monolith-architecture-debate-bad-takes-adrian-cockcroft/), de nuance
+3. Schrijf per bron één regel: wat is volgens deze bron het échte probleem? Lag het aan microservices, aan serverless, of aan een verkeerde keuze voor dit soort werk?
+4. Lees [Completing the Netflix Cloud Migration](https://about.netflix.com/en/news/completing-the-netflix-cloud-migration) (Netflix, 2016). Welke reden noemt Netflix om over te stappen? Heb jij die reden ook?
+5. Vergelijk het Research-rapport met wat je zelf gelezen hebt. Noemt Claude een bron die je niet kunt openen, of zegt een bron iets anders dan Claude erover schrijft?
+
+Lukt het niet om een bron te openen, schrijf dan op welke het was en wat je wél kon vinden. Ook dat is bronnen controleren.
 
 ### Klaar als
 
-- [ ] Je hebt minstens drie bronnen gecontroleerd.
+- [ ] Je hebt per bron (InfoQ, DHH, The Stack, Netflix) één regel opgeschreven.
+- [ ] Je weet welke van je vijf zinnen door een bron gesteund worden, en welke je zou aanpassen.
 
 ---
 
@@ -94,22 +105,27 @@ Maak `antwoorden/stap-06-claude.md` met:
 1. Hoe verschilden de antwoorden met en zonder project? Waarom?
 2. Welke fouten vond je in de Artifacts en in het Research-rapport?
 3. Voor welke taken in je werk ga je een project gebruiken?
-4. Je eigen conclusie over de vraag uit 6.4, in vijf zinnen. Wat vind je van je eigen backend: monolith, modular monolith of iets anders?
+4. Je eigen conclusie over je backend, in vijf zinnen: monolith, modular monolith of iets anders? Schrijf deze zinnen aan het eind van de blauwe sessie, **vóór** 6.4. Zet er na 6.4 onder:
+   - je regels per bron uit 6.4;
+   - welke zin je na het lezen zou aanpassen, en waarom. Of waarom alle vijf blijven staan.
 
 ### Klaar als
 
 - [ ] De vier vragen zijn beantwoord, met screenshots van je project en Artifacts.
+- [ ] In je vijf zinnen noem je minstens één concreet ding uit je eigen code, zoals je `UnitOfWork` of je ene database.
 
 ---
 
 ## Oplevering stap 6
 
-- **Pull request** met `antwoorden/stap-06-claude.md` en je screenshots.
+- **Pull request** met `antwoorden/stap-06-claude.md` en je screenshots. Heb je 6.1 t/m 6.3 al opgeleverd? Maak dan een nieuwe pull request voor 6.4 en vraag 4 van 6.5.
 - **Demo:** laat je project zien en één Artifact, met de fout die je vond.
 - **Vragen die je in de demo kunt verwachten:**
   - "Wat is het verschil tussen een project en RAG uit stap 4?"
   - "Welke bestanden zou je **niet** in een project zetten?"
   - "Hoe weet je of een bron in een Research-rapport echt bestaat?"
+  - "Wijs in je backend de plek aan waar een transactie zou breken als films en de filmadviseur twee aparte processen waren."
+  - "Was Prime Video een verhaal over microservices of over serverless?"
 
 ---
 
