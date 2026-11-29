@@ -10,7 +10,7 @@
 
 **Branch:** `stap-06-claude-als-werkplek`
 
-Vandaag schrijf je geen code. In de blauwe sessie gaat het over **architectuurstijlen**. Doe 6.4 en vraag 4 van 6.5 pas **ná** die sessie: eerst je eigen oordeel, dan de bronnen.
+Vandaag schrijf je geen code. Doe 6.4 en vraag 4 van 6.5 pas **ná** deel 1 van de opdracht *Architectuurstijlen*, waarin je zelfstandig de vier architectuurstijlen op je eigen backend toepast. Eerst je eigen oordeel, dan de bronnen.
 
 ---
 
@@ -71,7 +71,7 @@ Controleer beide kritisch. Klopt het diagram met je code? Staat er iets in de on
 
 ## 6.4 Research
 
-Aan het eind van de blauwe sessie heb je vijf zinnen over je eigen backend geschreven (vraag 4 van 6.5). Nu toets je die zinnen aan bronnen. Research schrijft je oordeel niet, Research controleert het.
+Aan het eind van deel 1 van de opdracht *Architectuurstijlen* heb je vijf zinnen over je eigen backend geschreven (vraag 4 van 6.5). Nu toets je die zinnen aan bronnen. Research schrijft je oordeel niet, Research controleert het.
 
 ### Opdracht
 
@@ -105,7 +105,7 @@ Maak `antwoorden/stap-06-claude.md` met:
 1. Hoe verschilden de antwoorden met en zonder project? Waarom?
 2. Welke fouten vond je in de Artifacts en in het Research-rapport?
 3. Voor welke taken in je werk ga je een project gebruiken?
-4. Je eigen conclusie over je backend, in vijf zinnen: monolith, modular monolith of iets anders? Schrijf deze zinnen aan het eind van de blauwe sessie, **vóór** 6.4. Zet er na 6.4 onder:
+4. Je eigen conclusie over je backend, in vijf zinnen: monolith, modular monolith of iets anders? Schrijf deze zinnen aan het eind van deel 1 van de opdracht *Architectuurstijlen*, **vóór** 6.4. Zet er na 6.4 onder:
    - je regels per bron uit 6.4;
    - welke zin je na het lezen zou aanpassen, en waarom. Of waarom alle vijf blijven staan.
 
