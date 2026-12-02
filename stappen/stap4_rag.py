@@ -59,7 +59,7 @@ def adviseer(vraag: str) -> str:
     films_block = "\n".join(film_texts)
 
     # voor testen
-    print(films_block)
+    #print(films_block)
 
     system = """Je bent de filmadviseur van onze Netflix.
     Je raadt alleen films aan die in <films> staan op basis van alleen de beschrijving van elke film. Gebruik niet je database om informatie over de film op te doen behalve de beschrijving. 
@@ -82,14 +82,14 @@ def adviseer(vraag: str) -> str:
 # begin main
 
 ## stap 4
-films = load_or_create_embeddings()
-print(f"Aantal films: {len(films)}")
-print(f"Lengte van één embedding: {len(films[0]['embedding'])}")
+#films = load_or_create_embeddings()
+#print(f"Aantal films: {len(films)}")
+#print(f"Lengte van één embedding: {len(films[0]['embedding'])}")
 
 #print(zoek_films("iets spannends in de ruimte"))
 #print(zoek_films("een vrolijke film voor een kind van zes"))
 #print(zoek_films("Nederlandse film over de oorlog"))
-print(zoek_films("film met dinosaurussen"))
+#print(zoek_films("film met dinosaurussen"))
 #print(zoek_films("een film korter dan 95 minuten"))
 
 #print(adviseer("Heb je iets met Tom Cruise?"))
