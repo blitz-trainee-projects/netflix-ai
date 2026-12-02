@@ -101,4 +101,4 @@ def adviseer(vraag: str) -> dict:
 
 
 if __name__ == "__main__":
-    print(adviseer("Geef me eenromantische film."))
+    print(adviseer("Geef me een romantische film."))
