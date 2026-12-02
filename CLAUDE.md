@@ -24,14 +24,22 @@ python scripts/films_laden.py         # zet data/films.json in de backend (slaat
 
 `config.py` leest `.env` uit de projectroot via `pydantic-settings` (`settings.anthropic_api_key`, `settings.voyage_api_key`, `settings.netflix_api_url`). Keys horen alleen daar vandaan te komen, nooit hard in code. `.env` is gitignored; `env.example` is de sjabloon. De Voyage-key is alleen nodig vanaf stap 4.
 
+## Afspraken
+
+- Beantwoordt vragen en schrijf commentaar altijd in het Nederlands.
+- Importeer geen nieuwe libraries zonder om toestemming te vragen.
+- Mijn backend is een andere repo; `netflix-backend`. Het heeft de volgende endpoints:
+`GET /movies`, `GET /movies/{movie_id}`, `POST /movies` , `PUT /movies/{movie_id}`, `DELETE /movies/{movie_id}` \
+`GET /plans`, `GET /plans/cheapest`, `GET /plans/{plan_id}`.
+
 ## Architectuur
 
 - **`config.py`** — het enige punt waar instellingen en secrets binnenkomen. Alle andere modules importeren `settings` van hier.
 - **`netflix_api.py`** — de enige plek die HTTP met de backend praat (`get_movies()` → `GET /movies`, `add_movie()` → `POST /movies`). Nieuwe code die films nodig heeft, hergebruikt deze functies in plaats van zelf `requests` te gebruiken.
 - **`scripts/films_laden.py`** — eenmalige seed-script. Het voegt de Python-root toe aan `sys.path` zodat het `netflix_api` kan importeren; dat is het patroon dat de scripts in `scripts/` volgen.
 - **`data/films.json`** — de 37 films voor de seed. `data/embeddings.json` (gegenereerd in stap 4) staat in `.gitignore`.
-- **`stappen/`** — de eigen scripts van de cursist, per stap (bv. `stap2_eerste_call.py`, `stap4_rag.py`). Nog leeg behalve de README.
+- **`stappen/`** — de eigen scripts van de cursist, per stap (bv. `stap2_eerste_call.py`, `stap4_rag.py`). 
 - **`antwoorden/`** — de uitgewerkte antwoorden, tabellen en reflecties per stap (markdown).
-- **`docs/opdrachten/`** — de opdrachten per stap. Lees de betreffende stap-opdracht voordat je aan een stap-script werkt; die beschrijft het gewenste resultaat.
+- **`docs/opdrachten/`** — de opdrachten per stap. Lees de betreffende stap-opdracht voordat je aan een stap-script werkt; die beschrijft het gewenste resultaat. Read only.
 
-Stap 7 en verder bouwen op deze lagen: de adviseur (`adviseur.py`) en de API (`api.py`, poort 8001) zijn de bedoelde volgende stappen, en de frontend praat met `api.py`, niet direct met de backend.
+
