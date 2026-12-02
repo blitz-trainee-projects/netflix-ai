@@ -95,12 +95,10 @@ def adviseer(vraag: str) -> dict:
     tekst = next(block.text for block in response.content if block.type == "text")
     advies = json.loads(tekst)
 
-    # Extra controle: alleen titels die echt bij de gevonden films horen
-    gevonden_titels = {match["movie"] for match in best_movies}
-    films = [titel for titel in advies["films"] if titel in gevonden_titels]
+    # Extra controle: alleen titels die echt bij de gevonden films horen ## vraag Claude dit te implementeren
 
-    return {"antwoord": advies["antwoord"], "films": films}
+    return {"antwoord": advies["antwoord"], "films": advies['films']}
 
 
 if __name__ == "__main__":
-    print(adviseer("Geef me een spannende ruimtefilm."))
+    print(adviseer("Geef me eenromantische film."))
