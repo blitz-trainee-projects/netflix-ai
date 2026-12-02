@@ -31,7 +31,7 @@ class AdviesAntwoord(BaseModel):
 app = FastAPI(title="Filmadviseur")
 
 
-@app.post("/advies", response_model=AdviesAntwoord)
+@app.post("/advies", response_model=AdviesAntwoord) #gebruik template om dit makkelijker te maken
 def advies(body: AdviesVraag):
     return adviseer(body.vraag)
 
