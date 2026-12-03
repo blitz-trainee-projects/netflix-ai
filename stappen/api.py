@@ -20,6 +20,10 @@ from adviseur import adviseer  # noqa: E402
 # Wat er binnenkomt
 class AdviesVraag(BaseModel):
     vraag: str
+    # Optionele filters: zonder waarde wordt er niet op gefilterd
+    max_minuten: int | None = None
+    leeftijd: int | None = None
+    jaar: int | None = None
 
 
 # Wat er teruggaat
@@ -33,7 +37,7 @@ app = FastAPI(title="Filmadviseur")
 
 @app.post("/advies", response_model=AdviesAntwoord) #gebruik template om dit makkelijker te maken
 def advies(body: AdviesVraag):
-    return adviseer(body.vraag)
+    return adviseer(body.vraag, body.max_minuten, body.leeftijd, body.jaar)
 
 
 if __name__ == "__main__":

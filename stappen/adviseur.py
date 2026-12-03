@@ -52,9 +52,32 @@ def load_or_create_embeddings():
     return films
 
 
-def zoek_films(vraag: str, aantal: int = 3) -> list[dict]:
+def filter_films(films: list[dict], max_minuten: int | None = None, leeftijd: int | None = None, jaar: int | None = None) -> list[dict]:
+    """Houdt alleen de films over die aan de filters voldoen. Een filter dat None is, doet niets.
+
+    - max_minuten: de film mag niet langer zijn dan dit aantal minuten.
+    - leeftijd: de kijker moet minstens de minimum_age van de film hebben.
+    - jaar: de film is uitgekomen in dit jaar of later.
+    """
+    resultaat = []
+    for film in films:
+        if max_minuten is not None and film["duration_minutes"] > max_minuten:
+            continue
+        if leeftijd is not None and leeftijd < film["minimum_age"]:
+            continue
+        if jaar is not None and film["release_year"] < jaar:
+            continue
+        resultaat.append(film)
+    return resultaat
+
+
+def zoek_films(vraag: str, aantal: int = 3, max_minuten: int | None = None, leeftijd: int | None = None, jaar: int | None = None) -> list[dict]:
+    # Eerst filteren op harde eisen, daarna pas op betekenis zoeken in de overgebleven films
+    films = filter_films(load_or_create_embeddings(), max_minuten, leeftijd, jaar)
+    if not films:
+        return []
+
     embedded_question = client.embed([vraag], model="voyage-4-lite", input_type="query")
-    films = load_or_create_embeddings()
     query_vector = embedded_question.embeddings[0]
 
     comparisons = []
@@ -66,9 +89,13 @@ def zoek_films(vraag: str, aantal: int = 3) -> list[dict]:
     return comparisons[:aantal]
 
 
-def adviseer(vraag: str) -> dict:
+def adviseer(vraag: str, max_minuten: int | None = None, leeftijd: int | None = None, jaar: int | None = None) -> dict:
     """Geeft {"antwoord": str, "films": [titels die Claude aanraadt]} terug."""
-    best_movies = zoek_films(vraag, 3)
+    best_movies = zoek_films(vraag, 3, max_minuten, leeftijd, jaar)
+
+    # Geen films die aan de filters voldoen: Claude hoeft dan niet aangeroepen te worden
+    if not best_movies:
+        return {"antwoord": "Geen films gevonden die aan de filters voldoen.", "films": []}
 
     # Haal de volledige filmtekst op voor de gevonden titels
     films_by_title = {film["title"]: film for film in load_or_create_embeddings()}
