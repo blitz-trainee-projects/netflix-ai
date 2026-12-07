@@ -8,7 +8,7 @@ Een leertraject (Blitz, stap 1–10). De cursist bouwt AI-features bovenop een b
 
 ## Commando's
 
-Er is geen test-suite, linter of build-stap geconfigureerd. Python 3.13 is de bedoelde versie.
+Er is geen test-suite, linter of build-stap geconfigureerd. 
 
 ```powershell
 pip install -r requirements.txt       # of via PyCharm: Install requirements
