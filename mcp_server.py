@@ -11,6 +11,8 @@ Starten (vanuit de projectroot):
 import sys
 from pathlib import Path
 
+from stappen import adviseur
+
 ROOT = Path(__file__).resolve().parent
 # De adviseur staat in stappen/, net als in api.py
 sys.path.insert(0, str(ROOT / "stappen"))
@@ -18,7 +20,7 @@ sys.path.insert(0, str(ROOT))
 
 from mcp.server.mcpserver import MCPServer  # noqa: E402
 
-from adviseur import adviseer as stap4_adviseer  # noqa: E402
+#from adviseur import adviseur  # noqa: E402
 from netflix_api import add_movie, get_movies  # noqa: E402
 
 mcp = MCPServer("netflix")
@@ -37,7 +39,7 @@ def adviseer(vraag: str) -> dict:
     Geeft {"antwoord": tekst, "films": [titels]} terug. Gebruik dit voor vragen als
     "Welke spannende ruimtefilm kan ik kijken?" of "Wat is een film voor kleine kinderen?".
     """
-    return stap4_adviseer(vraag)
+    return adviseur.adviseer(vraag)
 
 
 @mcp.tool()
