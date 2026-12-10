@@ -12,6 +12,7 @@ __pycache__/
 
 # Lokale Claude Code-instellingen (je skills in .claude/skills/ komen wel in git)
 .claude/settings.local.json
+## Klopt dit nog wel met de Pareto setup?
 
 # Gegenereerde embeddings (maak je opnieuw met je eigen script)
 data/embeddings.json
