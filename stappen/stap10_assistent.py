@@ -46,7 +46,7 @@ zoek_films_schema = {
     "name": "zoek_films",
     "description": (
         "Zoekt films op betekenis (sfeer, thema, onderwerp) en geeft een advies terug met de "
-        "titels die passen. Gebruik dit voor aanbevelingen, zoals 'iets met ruimte' of "
+        "titels die passen. Gebruik dit als gevraagd wordt om aanbevelingen, zoals 'iets met ruimte' of "
         "'een romantische film'. Niet geschikt om alle films of films op jaartal op te sommen: "
         "gebruik daarvoor lijst_films."
     ),
@@ -80,7 +80,7 @@ film_toevoegen_schema = {
     "name": "film_toevoegen",
     "description": (
         "Voegt een nieuwe film toe aan de Netflix-backend en geeft de opgeslagen film terug, "
-        "met het id dat de backend heeft toegekend. Wijzigt de database."
+        "met het id dat de backend heeft toegekend. Wijzigt de database. Gebruik alleen als gebruiker vraagt een film toe te voegen"
     ),
     "input_schema": {
         "type": "object",
@@ -99,7 +99,8 @@ film_verwijderen_schema = {
     "name": "film_verwijderen",
     "description": (
         "Verwijdert één film definitief uit de Netflix-backend, op basis van zijn id. "
-        "Zoek het id eerst op met lijst_films. Wijzigt de database."
+        "Zoek het id eerst op met lijst_films. Wijzigt de database. Gebruik alleen als de gebruiker vraagt een film te verwijderen."
+        "Vraag voor deze tool gebruikt wordt aan de gebruiker of hij zeker weet iets te willen verwijderen. "
     ),
     "input_schema": {
         "type": "object",
