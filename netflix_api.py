@@ -21,6 +21,10 @@ def add_movie(movie: dict) -> dict:
     response.raise_for_status()
     return response.json()
 
+def delete_movie(movie_id: int) -> None:
+    """Verwijdert een film met DELETE /movies/{movie_id}. Geeft niets terug als het gelukt is."""
+    response = requests.delete(f"{settings.netflix_api_url}/movies/{movie_id}", timeout=10)
+    response.raise_for_status()
 
 if __name__ == "__main__":
     # Klik met rechts op dit bestand en kies Run om te testen of je backend bereikbaar is.
