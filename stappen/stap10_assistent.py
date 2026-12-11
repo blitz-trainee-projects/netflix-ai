@@ -81,6 +81,7 @@ film_toevoegen_schema = {
     "description": (
         "Voegt een nieuwe film toe aan de Netflix-backend en geeft de opgeslagen film terug, "
         "met het id dat de backend heeft toegekend. Wijzigt de database. Gebruik alleen als gebruiker vraagt een film toe te voegen"
+        "Vraag voor deze tool gebruikt wordt aan de gebruiker of hij zeker weet dat hij een film wil toevoegen. Als de gebruiker 'ja' antwoord voeg de film toe, bij elke andere reactie niet"
     ),
     "input_schema": {
         "type": "object",
@@ -100,7 +101,7 @@ film_verwijderen_schema = {
     "description": (
         "Verwijdert één film definitief uit de Netflix-backend, op basis van zijn id. "
         "Zoek het id eerst op met lijst_films. Wijzigt de database. Gebruik alleen als de gebruiker vraagt een film te verwijderen."
-        "Vraag voor deze tool gebruikt wordt aan de gebruiker of hij zeker weet iets te willen verwijderen. "
+        "Vraag voor deze tool gebruikt wordt aan de gebruiker of hij zeker weet iets te willen verwijderen. Als de gebruiker 'ja' antwoord verwijder de film, bij elke andere reactie niet"
     ),
     "input_schema": {
         "type": "object",
