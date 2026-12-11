@@ -50,7 +50,7 @@ def beantwoord(messages: list) -> str:
     while True:
         response = anthropic_client.messages.create(
             model=MODEL,
-            max_tokens=1000,
+            max_tokens=4000, #meer tokens nodig voor complexe vragen
             system=SYSTEM,
             tools=TOOLS,
             messages=messages,
